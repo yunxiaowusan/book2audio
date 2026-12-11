@@ -1,0 +1,73 @@
+// 主色调
+$primary-color: #409eff;
+$success-color: #67c23a;
+$warning-color: #e6a23c;
+$danger-color: #f56c6c;
+$info-color: #909399;
+
+// 文字颜色（亮色主题）
+$text-primary: #303133;
+$text-regular: #606266;
+$text-secondary: #909399;
+$text-placeholder: #c0c4cc;
+
+// 背景颜色（亮色主题）
+$bg-color: #f5f7fa;
+$bg-white: #ffffff;
+$bg-card: #ffffff;
+
+// 边框颜色
+$border-color: #dcdfe6;
+$border-light: #e4e7ed;
+
+// 阴影
+$box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+$box-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.08);
+
+// 圆角（卡片 12px，按钮 8px，输入框沿用 Element Plus 默认）
+$border-radius: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 12px;
+
+// 间距
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+
+/**
+ * 全局 CSS 变量
+ * 统一映射到 Element Plus 主题变量（--el-*）：
+ * 亮色取自 element-plus/dist/index.css 的 :root，
+ * 暗色由 element-plus/theme-chalk/dark/css-vars.css 的 html.dark 覆盖，
+ * 因此这里不再单独维护一套暗色取值，切换主题时页面与 EP 组件自动保持一致。
+ */
+:root {
+  --bg-color: var(--el-bg-color-page);
+  --bg-white: var(--el-bg-color);
+  --bg-card: var(--el-bg-color-overlay);
+  --card-bg: var(--el-bg-color-overlay);
+  --text-primary: var(--el-text-color-primary);
+  --text-regular: var(--el-text-color-regular);
+  --text-secondary: var(--el-text-color-secondary);
+  --text-placeholder: var(--el-text-color-placeholder);
+  --border-color: var(--el-border-color);
+  --border-light: var(--el-border-color-light);
+  --border-lighter: var(--el-border-color-lighter);
+  --primary-color: var(--el-color-primary);
+  --success-color: var(--el-color-success);
+  --warning-color: var(--el-color-warning);
+  --danger-color: var(--el-color-danger);
+  --info-color: var(--el-color-info);
+
+  // 登录 / 注册页渐变
+  --gradient-start: #667eea;
+  --gradient-end: #764ba2;
+}
+
+// 暗色模式下的品牌渐变（仅装饰性背景需要单独取值）
+html.dark {
+  --gradient-start: #1a1a2e;
+  --gradient-end: #16213e;
+}

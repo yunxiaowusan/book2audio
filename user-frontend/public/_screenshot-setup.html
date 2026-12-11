@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>setup</title>
+</head>
+<body>
+<script>
+  (function () {
+    var url = new URL(window.location.href);
+    var token = url.searchParams.get('token');
+    var refresh = url.searchParams.get('refresh') || '';
+    var redirect = url.searchParams.get('redirect') || '/';
+    if (token) {
+      localStorage.setItem('token', token);
+    }
+    if (refresh) {
+      localStorage.setItem('refresh_token', refresh);
+    }
+    document.body.textContent = 'OK -> ' + redirect;
+    window.location.replace(redirect);
+  })();
+</script>
+</body>
+</html>

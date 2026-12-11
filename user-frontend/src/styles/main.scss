@@ -1,0 +1,121 @@
+@use 'variables' as *;
+
+// 全局重置
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/**
+ * 暗色模式说明
+ * Element Plus 的暗色配色由 element-plus/theme-chalk/dark/css-vars.css 提供
+ * （html.dark 覆盖 --el-* 变量），组件自身的表头 / 输入框 / 弹层都会跟随变量变化，
+ * 因此这里不再逐个组件硬编码暗色值，只补充变量无法覆盖的细节。
+ */
+
+// Element Plus 样式覆盖
+.el-card {
+  border-radius: $border-radius-lg;
+}
+
+.el-button {
+  border-radius: $border-radius;
+}
+
+// 暗色主题：表格与所在卡片背景保持一致（EP 默认表体为不透明底色）
+html.dark {
+  .el-table {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: var(--el-fill-color-light);
+    --el-table-border-color: var(--el-border-color-light);
+  }
+}
+
+// 通用工具类
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.text-success {
+  color: var(--success-color);
+}
+
+.text-warning {
+  color: var(--warning-color);
+}
+
+.text-danger {
+  color: var(--danger-color);
+}
+
+.mt-sm {
+  margin-top: $spacing-sm;
+}
+
+.mt-md {
+  margin-top: $spacing-md;
+}
+
+.mt-lg {
+  margin-top: $spacing-lg;
+}
+
+.mb-sm {
+  margin-bottom: $spacing-sm;
+}
+
+.mb-md {
+  margin-bottom: $spacing-md;
+}
+
+.mb-lg {
+  margin-bottom: $spacing-lg;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--el-border-color);
+  border-radius: 3px;
+
+  &:hover {
+    background: var(--el-text-color-secondary);
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
