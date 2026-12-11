@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv*/
+env*/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data files (generated at runtime)
+data/
+*.wav
+*.mp3
+*.flac
+
+# Model cache
+.cache/
+
+# Test files
+test_*.py
+test_*.wav
+test_*.png
+test-screenshot-*.png
+test_screenshots/
+
+# E2E 验证脚本（tests/e2e/*.py 与 README.md 入库，跑出来的产物不入库）
+tests/e2e/shots/
+tests/e2e/avatar_test.png
+tests/e2e/.created_accounts.json
+
+# 本地运行依赖（免安装 Redis，见 start_all.bat）
+.tools/
+
+# Junk files (accidentally created by IDE / broken grep)
+API
+bool
+bool,+
+console.log(
+dict
+file_id,+
+List[Dict]
+M-m
+Optional[VoxCPMSynthesizer]
+Optional[UserInfo]
+str
+voice`
+{,
+{,+
+(v.name
+*,
+*+
+0
+60
+200
+*`
+(*
+{user*
+clearInterval(pollInterval)
+maxRetries)
+!meta.structured
+false),
+
+# Large text files
+*.txt
+
+# Claude Code
+.claude/
+
+# CodeGraph
+.codegraph/
+
+# PyInstaller
+*.spec
+
+# Reference projects
+reference_projects/
+
+# Agent harness
+.harness/
+
+# Local overrides
+.env
+.env.local
+
+# ---- 2026-12-11 推送前整理 ----
+node_modules/
+.agent_tmp/
+*.log
+*.bak
+!backend/requirements.txt
+!admin_backend/requirements.txt
+!payment_service/requirements.txt
+!tests/requirements.txt
+!tests/test_*.py

@@ -1,0 +1,137 @@
+{
+  "_comment_app": "应用基本信息",
+  "app": {
+    "name": "小说朗读",
+    "version": "1.0.0",
+    "debug": false,
+    "secret_key": ""
+  },
+
+  "_comment_server": "服务端口配置",
+  "server": {
+    "admin_port": 8000,
+    "api_port": 8001,
+    "payment_port": 8002,
+    "user_frontend_port": 15200,
+    "admin_frontend_port": 15201,
+    "host": "0.0.0.0",
+    "workers": 1
+  },
+
+  "_comment_database": "MySQL 数据库配置",
+  "database": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "",
+    "password": "",
+    "database": "novel_tts",
+    "charset": "utf8mb4",
+    "pool_size": 10,
+    "max_overflow": 20
+  },
+
+  "_comment_redis": "Redis 缓存配置",
+  "redis": {
+    "host": "127.0.0.1",
+    "port": 6379,
+    "password": "",
+    "db": 0,
+    "max_connections": 50
+  },
+
+  "_comment_llm": "LLM 模型配置",
+  "llm": {
+    "base_url": "https://api.minimaxi.com/anthropic",
+    "api_key": "",
+    "model": "MiniMax-M2.7-highspeed",
+    "max_tokens": 100000,
+    "thinking_budget_tokens": 60000,
+    "reasoning_effort": "high",
+    "context_window": 2000000,
+    "timeout": 300,
+    "retry_count": 3
+  },
+
+  "_comment_tts": "TTS 语音合成配置",
+  "tts": {
+    "engine": "voxcpm",
+    "model": "voxcpm2",
+    "enabled": true,
+    "audio_format": "wav",
+    "sample_rate": 48000,
+    "bitrate": 128000,
+    "cuda_device": "cuda:0",
+    "concurrency": 3,
+    "cfg_value": 2.7,
+    "inference_timesteps": 32,
+    "retry_badcase_max_times": 3,
+    "retry_badcase_ratio_threshold": 0.3
+  },
+
+  "_comment_payment": "支付配置",
+  "payment": {
+    "dev_mode": true,
+    "notify_key": "",
+    "api_keys": [],
+    "notify_base_url": "http://127.0.0.1:8001",
+    "mock_pay_delay_seconds": 8,
+    "wechat": {
+      "app_id": "",
+      "mch_id": "",
+      "api_key": "",
+      "cert_path": "",
+      "key_path": "",
+      "notify_url": ""
+    },
+    "alipay": {
+      "app_id": "",
+      "private_key": "",
+      "public_key": "",
+      "notify_url": "",
+      "return_url": ""
+    }
+  },
+
+  "_comment_auth": "认证与登录配置",
+  "auth": {
+    "jwt_secret": "",
+    "jwt_algorithm": "HS256",
+    "access_token_expire_days": 7,
+    "dev_mode": true,
+    "wechat": {
+      "app_id": "",
+      "app_secret": ""
+    },
+    "sms": {
+      "provider": "aliyun",
+      "access_key_id": "",
+      "access_key_secret": "",
+      "sign_name": "",
+      "template_code": ""
+    },
+    "real_name": {
+      "enabled": false,
+      "provider": "",
+      "app_id": "",
+      "app_key": ""
+    }
+  },
+
+  "_comment_storage": "文件存储配置",
+  "storage": {
+    "type": "local",
+    "local_path": "data",
+    "minio": {
+      "endpoint": "",
+      "access_key": "",
+      "secret_key": "",
+      "bucket": "novel-tts",
+      "secure": false
+    }
+  },
+
+  "_comment_general": "通用配置",
+  "chapter_pattern": "^第[零一二三四五六七八九十百千万\\d]+章",
+  "test_chapters": 20,
+  "cors_origins": ["http://localhost:15200", "http://localhost:15201", "http://127.0.0.1:15200", "http://127.0.0.1:15201"]
+}

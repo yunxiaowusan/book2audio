@@ -1,0 +1,280 @@
+# ============================================================
+# 小说朗读系统 Docker Compose 配置
+# 版本：3.8
+# ============================================================
+
+version: '3.8'
+
+services:
+  # ============================================================
+  # Nginx 反向代理
+  # ============================================================
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: novel-tts-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./frontend:/usr/share/nginx/html:ro
+      - nginx_logs:/var/log/nginx
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - api-backend
+      - admin-backend
+      - payment-backend
+    networks:
+      - novel-tts-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # ============================================================
+  # API 后端服务（FastAPI + VoxCPM2 GPU）
+  # ============================================================
+  api-backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    container_name: novel-tts-api
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data
+      - ./zhongzi:/app/zhongzi
+      - model_cache:/app/models
+    environment:
+      - DATABASE_URL=mysql+pymysql://novel_tts:novel_tts_pass@mysql:3306/novel_tts
+      - REDIS_URL=redis://redis:6379/0
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_BUCKET=novel-tts
+      - CUDA_VISIBLE_DEVICES=0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - novel-tts-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/api/health"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  # ============================================================
+  # 管理后台服务（Django）
+  # ============================================================
+  admin-backend:
+    build:
+      context: .
+      dockerfile: docker/admin.Dockerfile
+    container_name: novel-tts-admin
+    ports:
+      - "8000:8000"
+    volumes:
+      - admin_static:/app/static
+      - admin_media:/app/media
+    environment:
+      - DATABASE_URL=mysql+pymysql://novel_tts:novel_tts_pass@mysql:3306/novel_tts
+      - REDIS_URL=redis://redis:6379/1
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-change-in-production}
+      - ALLOWED_HOSTS=*
+      - DEBUG=${DEBUG:-False}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - novel-tts-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  # ============================================================
+  # 支付中台服务（FastAPI）
+  # ============================================================
+  payment-backend:
+    build:
+      context: .
+      dockerfile: docker/payment.Dockerfile
+    container_name: novel-tts-payment
+    ports:
+      - "8002:8002"
+    environment:
+      - DATABASE_URL=mysql+pymysql://novel_tts:novel_tts_pass@mysql:3306/novel_tts
+      - REDIS_URL=redis://redis:6379/2
+      - WECHAT_PAY_APP_ID=${WECHAT_PAY_APP_ID}
+      - WECHAT_PAY_MCH_ID=${WECHAT_PAY_MCH_ID}
+      - WECHAT_PAY_API_KEY=${WECHAT_PAY_API_KEY}
+      - ALIPAY_APP_ID=${ALIPAY_APP_ID}
+      - ALIPAY_PRIVATE_KEY=${ALIPAY_PRIVATE_KEY}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - novel-tts-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  # ============================================================
+  # Celery 异步任务处理
+  # ============================================================
+  celery-worker:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    container_name: novel-tts-celery
+    command: celery -A tasks worker --loglevel=info --concurrency=4
+    volumes:
+      - ./data:/app/data
+      - ./zhongzi:/app/zhongzi
+    environment:
+      - DATABASE_URL=mysql+pymysql://novel_tts:novel_tts_pass@mysql:3306/novel_tts
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/3
+      - CELERY_RESULT_BACKEND=redis://redis:6379/4
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api-backend:
+        condition: service_healthy
+    networks:
+      - novel-tts-network
+    restart: unless-stopped
+
+  # ============================================================
+  # MySQL 数据库
+  # ============================================================
+  mysql:
+    image: mysql:8.0
+    container_name: novel-tts-mysql
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-rootpassword}
+      - MYSQL_DATABASE=novel_tts
+      - MYSQL_USER=novel_tts
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-novel_tts_pass}
+      - MYSQL_CHARSET=utf8mb4
+      - MYSQL_COLLATION=utf8mb4_unicode_ci
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --innodb-buffer-pool-size=512M
+    networks:
+      - novel-tts-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  # ============================================================
+  # Redis 缓存
+  # ============================================================
+  redis:
+    image: redis:7-alpine
+    container_name: novel-tts-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    networks:
+      - novel-tts-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # ============================================================
+  # MinIO 对象存储
+  # ============================================================
+  minio:
+    image: minio/minio:latest
+    container_name: novel-tts-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    command: server /data --console-address ":9001"
+    networks:
+      - novel-tts-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+# ============================================================
+# 网络配置
+# ============================================================
+networks:
+  novel-tts-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# ============================================================
+# 数据卷持久化
+# ============================================================
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+  minio_data:
+    driver: local
+  model_cache:
+    driver: local
+  admin_static:
+    driver: local
+  admin_media:
+    driver: local
+  nginx_logs:
+    driver: local
