@@ -1,0 +1,464 @@
+{
+  "male-qn-qingse": {
+    "name": "青涩青年",
+    "description": "年轻男性，声音清新阳光，略带青涩感",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "male-qn-jingying": {
+    "name": "精英青年",
+    "description": "年轻男性，声音干练沉稳，自信果断",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "male-qn-badao": {
+    "name": "霸道青年",
+    "description": "年轻男性，声音强势霸气，有压迫感",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "male-qn-daxuesheng": {
+    "name": "大学生",
+    "description": "年轻男性，声音阳光活力，青春洋溢",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "male-qn-qingse-jingpin": {
+    "name": "青涩青年精品",
+    "description": "年轻男性，声音清新自然，更高质量",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "male-qn-jingying-jingpin": {
+    "name": "精英青年精品",
+    "description": "年轻男性，声音干练专业，更高质量",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "male-qn-badao-jingpin": {
+    "name": "霸道青年精品",
+    "description": "年轻男性，声音强势有力，更高质量",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "badao_shaoye": {
+    "name": "霸道少爷",
+    "description": "年轻男性，声音强势霸气，有少爷气质",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "male-qn-daxuesheng-jingpin": {
+    "name": "大学生精品",
+    "description": "年轻男性，声音阳光活泼，更高质量",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "clever_boy": {
+    "name": "聪明男童",
+    "description": "男童，声音机灵活泼，聪明伶俐",
+    "gender": "male",
+    "age_group": "child"
+  },
+  "cute_boy": {
+    "name": "可爱男童",
+    "description": "男童，声音可爱天真，奶声奶气",
+    "gender": "male",
+    "age_group": "child"
+  },
+  "bingjiao_didi": {
+    "name": "病娇弟弟",
+    "description": "年轻男性，声音柔弱依赖，略带病态",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "junlang_nanyou": {
+    "name": "俊朗男友",
+    "description": "年轻男性，声音帅气温柔，有魅力",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "chunzhen_xuedi": {
+    "name": "纯真学弟",
+    "description": "年轻男性，声音单纯阳光，天真无邪",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "lengdan_xiongzhang": {
+    "name": "冷淡学长",
+    "description": "年轻男性，声音冷漠高傲，疏离感",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Gentleman": {
+    "name": "温润男声",
+    "description": "中年男性，声音温和儒雅，彬彬有礼",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "Chinese (Mandarin)_Reliable_Executive": {
+    "name": "沉稳高管",
+    "description": "中年男性，声音权威专业，稳重可靠",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "Chinese (Mandarin)_Unrestrained_Young_Man": {
+    "name": "不羁青年",
+    "description": "年轻男性，声音洒脱自由，不拘小节",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Humorous_Elder": {
+    "name": "搞笑大爷",
+    "description": "老年男性，声音幽默风趣，略带调侃",
+    "gender": "male",
+    "age_group": "elderly"
+  },
+  "Chinese (Mandarin)_Male_Announcer": {
+    "name": "播报男声",
+    "description": "中年男性，声音正式权威，字正腔圆",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "Chinese (Mandarin)_Southern_Young_Man": {
+    "name": "南方小哥",
+    "description": "年轻男性，声音亲切随和，略带口音",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Gentle_Youth": {
+    "name": "温润青年",
+    "description": "年轻男性，声音温柔体贴，细腻柔和",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Radio_Host": {
+    "name": "电台男主播",
+    "description": "中年男性，声音磁性专业，有感染力",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "Chinese (Mandarin)_Lyrical_Voice": {
+    "name": "抒情男声",
+    "description": "中年男性，声音深情感性，富有诗意",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "Chinese (Mandarin)_Straightforward_Boy": {
+    "name": "率真弟弟",
+    "description": "年轻男性，声音直率真诚，坦荡大方",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Sincere_Adult": {
+    "name": "真诚青年",
+    "description": "年轻男性，声音诚恳可靠，值得信赖",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Stubborn_Friend": {
+    "name": "嘴硬竹马",
+    "description": "年轻男性，声音倔强傲娇，外冷内热",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "audiobook_male_1": {
+    "name": "有声书男声1",
+    "description": "中年男性，声音沉稳磁性，适合有声书朗读，旁白默认音色",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "audiobook_male_2": {
+    "name": "有声书男声2",
+    "description": "中年男性，声音成熟稳重，有阅历感",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "female-shaonv": {
+    "name": "少女",
+    "description": "年轻女性，声音甜美清脆，青春可爱",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "female-yujie": {
+    "name": "御姐",
+    "description": "年轻女性，声音成熟冷艳，高傲自信",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "female-chengshu": {
+    "name": "成熟女声",
+    "description": "中年女性，声音稳重温柔，知性大方",
+    "gender": "female",
+    "age_group": "middle"
+  },
+  "female-tianmei": {
+    "name": "甜美",
+    "description": "年轻女性，声音可爱活泼，俏皮甜美",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "female-shaonv-jingpin": {
+    "name": "少女精品",
+    "description": "年轻女性，声音甜美自然，更高质量",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "female-yujie-jingpin": {
+    "name": "御姐精品",
+    "description": "年轻女性，声音成熟高冷，更高质量",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "female-chengshu-jingpin": {
+    "name": "成熟女声精品",
+    "description": "中年女性，声音稳重优雅，更高质量",
+    "gender": "female",
+    "age_group": "middle"
+  },
+  "female-tianmei-jingpin": {
+    "name": "甜美精品",
+    "description": "年轻女性，声音可爱甜美，更高质量",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "lovely_girl": {
+    "name": "萌萌女童",
+    "description": "女童，声音可爱天真，奶声奶气",
+    "gender": "female",
+    "age_group": "child"
+  },
+  "tianxin_xiaoling": {
+    "name": "甜心小玲",
+    "description": "年轻女性，声音甜美活泼，开朗阳光",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "qiaopi_mengmei": {
+    "name": "俏皮萌妹",
+    "description": "年轻女性，声音俏皮可爱，古灵精怪",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "wumei_yujie": {
+    "name": "妩媚御姐",
+    "description": "年轻女性，声音妩媚成熟，有诱惑力",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "diadia_xuemei": {
+    "name": "嗲嗲学妹",
+    "description": "年轻女性，声音撒娇甜美，依赖感强",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "danya_xuejie": {
+    "name": "淡雅学姐",
+    "description": "年轻女性，声音优雅知性，温婉大方",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_News_Anchor": {
+    "name": "新闻女声",
+    "description": "中年女性，声音专业干练，权威可信",
+    "gender": "female",
+    "age_group": "middle"
+  },
+  "Chinese (Mandarin)_Mature_Woman": {
+    "name": "傲娇御姐",
+    "description": "年轻女性，声音傲娇高冷，外冷内热",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Arrogant_Miss": {
+    "name": "嚣张小姐",
+    "description": "年轻女性，声音傲慢任性，大小姐脾气",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Kind-hearted_Antie": {
+    "name": "热心大婶",
+    "description": "中年女性，声音热情善良，亲切温暖",
+    "gender": "female",
+    "age_group": "middle"
+  },
+  "Chinese (Mandarin)_HK_Flight_Attendant": {
+    "name": "港普空姐",
+    "description": "年轻女性，声音优雅专业，略带港普",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Warm_Bestie": {
+    "name": "温暖闺蜜",
+    "description": "年轻女性，声音温暖贴心，善解人意",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Sweet_Lady": {
+    "name": "甜美女声",
+    "description": "年轻女性，声音甜美温柔，温柔可人",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Wise_Women": {
+    "name": "阅历姐姐",
+    "description": "中年女性，声音成熟睿智，有阅历感",
+    "gender": "female",
+    "age_group": "middle"
+  },
+  "Chinese (Mandarin)_Warm_Girl": {
+    "name": "温暖少女",
+    "description": "年轻女性，声音温暖亲切，治愈系",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Kind-hearted_Elder": {
+    "name": "花甲奶奶",
+    "description": "老年女性，声音慈祥温和，和蔼可亲",
+    "gender": "female",
+    "age_group": "elderly"
+  },
+  "Chinese (Mandarin)_Gentle_Senior": {
+    "name": "温柔学姐",
+    "description": "年轻女性，声音温柔体贴，善解人意",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Crisp_Girl": {
+    "name": "清脆少女",
+    "description": "年轻女性，声音清脆活泼，元气满满",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "Chinese (Mandarin)_Soft_Girl": {
+    "name": "柔和少女",
+    "description": "年轻女性，声音柔和温婉，轻声细语",
+    "gender": "female",
+    "age_group": "young"
+  },
+  "audiobook_female_1": {
+    "name": "有声书女声1",
+    "description": "中年女性，声音温柔知性，适合有声书朗读，旁白默认音色",
+    "gender": "female",
+    "age_group": "middle"
+  },
+  "Robot_Armor": {
+    "name": "机械战甲",
+    "description": "机械音，声音冰冷无情，有金属质感",
+    "gender": "unknown",
+    "age_group": "unknown"
+  },
+  "Chinese (Mandarin)_Cute_Spirit": {
+    "name": "憨憨萌兽",
+    "description": "可爱动物音，声音憨厚可爱，萌萌哒",
+    "gender": "unknown",
+    "age_group": "unknown"
+  },
+  "cartoon_pig": {
+    "name": "卡通猪小琪",
+    "description": "卡通音，声音可爱俏皮，有卡通感",
+    "gender": "unknown",
+    "age_group": "unknown"
+  },
+  "custom_4ca12e2d": {
+    "name": "自定义-韩飞虎",
+    "description": "中年男性，声音冷酷阴狠，江湖杀手气息，杀人不眨眼，语气冰冷有威胁感",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "custom_a637f0a3": {
+    "name": "悬疑故事播音员",
+    "description": "讲述悬疑故事的播音员，声音低沉富有磁性，语速时快时慢，营造紧张神秘的氛围。",
+    "gender": "unknown",
+    "age_group": "unknown"
+  },
+  "custom_fb0d3566": {
+    "name": "自定义-祁元",
+    "description": "年轻男性修士，筑基期修为，黑色锦袍，面带半脸金面具，剑法凌厉，身手不凡。",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "custom_26353ef1": {
+    "name": "自定义-胡仁义",
+    "description": "年轻男性修士，筑基期修士，性格大大咧咧，说话带有南域口音。",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "custom_6d74fb25": {
+    "name": "自定义-韩飞虎",
+    "description": "中年男性，声音冷酷阴狠，江湖杀手气息，杀人不眨眼，语气冰冷有威胁感",
+    "gender": "unknown",
+    "age_group": "unknown"
+  },
+  "custom_143fcaef": {
+    "name": "自定义-老九",
+    "description": "天道书卷器灵专属音色，声音苍老沉稳，略带威严，有老龙气息，语速缓慢，给人以见多识广的感觉",
+    "gender": "unknown",
+    "age_group": "unknown"
+  },
+  "custom_xiyue": {
+    "name": "夕月",
+    "description": "温和柔美的女声，说话温柔体贴，带有成熟女性的魅力和亲切感",
+    "gender": "female",
+    "age_group": "unknown"
+  },
+  "custom_yunshulong": {
+    "name": "云舒龙",
+    "description": "male声young",
+    "gender": "male",
+    "age_group": "young"
+  },
+  "custom_baiyuexinzhifu": {
+    "name": "白悦心之父",
+    "description": "凡人大叔音色，声音朴实温和，带有父亲特有的关怀和慈爱，说话接地气",
+    "gender": "male",
+    "age_group": "unknown"
+  },
+  "custom_baiyuexinzhimu": {
+    "name": "白悦心之母",
+    "description": "凡人大婶音色，声音温柔亲切，带有母亲特有的温暖和慈祥，说话和蔼可亲",
+    "gender": "female",
+    "age_group": "unknown"
+  },
+  "custom_sige": {
+    "name": "四哥",
+    "description": "七杀门打手之一，筑基初期修士，已死亡，声音沙哑粗犷，说话带痞气。",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "custom_wuge": {
+    "name": "五哥",
+    "description": "七杀门打手之一，筑基中期修士，用剑刺伤凤羽蝶肩膀，已死亡，声音阴冷，说话狠厉。",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "custom_sange": {
+    "name": "三哥",
+    "description": "七杀门打手之一，筑基期修士，与二哥是搭档，性格冲动鲁莽，说话直接莽撞，已被斩杀。",
+    "gender": "male",
+    "age_group": "middle"
+  },
+  "custom_qinruyi": {
+    "name": "秦如意",
+    "description": "斩龙会女长老，元婴期修士，声音成熟稳重，有威严感，略带调侃语气，体现中年女性的睿智与风趣。",
+    "gender": "female",
+    "age_group": "middle"
+  },
+  "custom_jiangtianfeng": {
+    "name": "姜天风",
+    "description": "中年男性修士声音，沉稳威严，已去世被提及，提及时可略带敬畏感",
+    "gender": "male",
+    "age_group": "elderly"
+  },
+  "custom_dongjiangjun": {
+    "name": "冬将军",
+    "description": "声音有威严感，可参考播报男声，性格强硬果断",
+    "gender": "unknown",
+    "age_group": "unknown"
+  },
+  "custom_liangating": {
+    "name": "粱阿汀",
+    "description": "十二三岁小女孩，活泼可爱，声音稚嫩天真，说话带着撒娇感，像是流浪多年但仍保持童真的小姑娘。",
+    "gender": "female",
+    "age_group": "child"
+  }
+}
