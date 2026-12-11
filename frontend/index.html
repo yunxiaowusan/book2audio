@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说朗读软件</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <h1>小说朗读软件</h1>
+                <div class="header-actions">
+                    <span id="modelStatus" class="model-status model-loading">模型: 未加载</span>
+                    <button id="btnWarmupModel" class="btn btn-sm">预热模型</button>
+                    <label class="dark-toggle" title="切换暗色模式">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="toggle-label">暗色</span>
+                    </label>
+                </div>
+            </div>
+            <p class="subtitle">基于 MiniMax API + VoxCPM2 的智能语音朗读</p>
+        </header>
+
+        <main class="main">
+            <aside class="sidebar">
+                <div class="upload-section">
+                    <h2>上传小说</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".txt" hidden>
+                        <div class="upload-icon">+</div>
+                        <p>点击或拖拽上传 .txt 文件</p>
+                    </div>
+                </div>
+                <div class="novel-list-section">
+                    <h2>小说列表</h2>
+                    <div id="novelList" class="novel-list">
+                        <p class="empty-hint">暂无小说，请上传</p>
+                    </div>
+                </div>
+                <div class="chapter-section" id="chapterSection" style="display: none;">
+                    <div class="analysis-settings" style="margin-bottom:10px;">
+                        <h3>分析设置</h3>
+                        <div class="settings-row">
+                            <label>起始章节:</label>
+                            <input type="number" id="startChapter" class="input" value="1" min="1">
+                        </div>
+                        <div class="settings-row">
+                            <label>分析章数:</label>
+                            <input type="number" id="chapterCount" class="input" value="20" min="1">
+                        </div>
+                        <button id="btnAnalyze" class="btn btn-primary" style="font-size:0.85em;padding:6px 14px;">开始分析</button>
+                        <button id="btnAutoSynthesize" class="btn btn-success" style="display:none;font-size:0.85em;padding:6px 14px;">自动合成</button>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="content">
+                <!-- Tab导航 -->
+                <div class="content-tabs" id="contentTabs">
+                    <button class="tab-btn active" data-tab="chapters">📖 章节</button>
+                    <button class="tab-btn" data-tab="characters">🎭 人物音色</button>
+                    <button class="tab-btn" data-tab="structure">📋 结构化</button>
+                    <button class="tab-btn" data-tab="player">▶ 播放器</button>
+                    <button class="tab-btn" data-tab="voices">🎤 音色管理</button>
+                </div>
+
+                <div class="section" id="analysisSection" style="display: none;">
+                    <h2>分析进度</h2>
+                    <p class="progress-text" id="analysisStatus">未开始</p>
+                </div>
+
+                <div class="tab-content" id="tab-chapters" style="display: block;">
+                    <div class="section">
+                        <h2>章节列表</h2>
+                        <div class="chapter-controls" style="display:flex;gap:10px;align-items:end;margin-bottom:10px;flex-wrap:wrap;">
+                            <div>
+                                <label style="font-size:0.82em;color:#888;">章节匹配规则:</label>
+                                <select id="chapterRuleSelect" class="select" style="width:auto;min-width:180px;padding:4px 8px;">
+                                    <option value="">加载中...</option>
+                                </select>
+                            </div>
+                            <div id="customPatternGroup" class="custom-pattern" style="display:none;">
+                                <label style="font-size:0.82em;color:#888;">自定义正则:</label>
+                                <input type="text" id="customPattern" class="input" style="width:160px;padding:4px 8px;">
+                            </div>
+                            <button id="btnRefreshChapters" class="btn" style="padding:4px 12px;font-size:0.85em;">刷新</button>
+                        </div>
+                        <div class="batch-actions" id="batchActions" style="display:none;">
+                            <label class="checkbox-all"><input type="checkbox" id="checkAllChapters"> 全选</label>
+                            <button id="btnInverseChapters" class="btn-inverse">反选</button>
+                            <div class="btn-group">
+                                <button id="btnBatchStructure" class="btn">批量结构化</button>
+                                <button id="btnBatchSynthesize" class="btn btn-primary">批量合成</button>
+                            </div>
+                            <span id="batchCount" class="batch-count">已选 0 章</span>
+                        </div>
+                        <div id="chapterList" class="chapter-list"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-characters" style="display: none;">
+                    <div class="section" id="characterSection" style="display: none;">
+                        <h2>人物列表</h2>
+                        <div class="character-actions">
+                            <button id="btnSaveCharacters" class="btn btn-primary">保存修改</button>
+                            <button id="btnShowCharStats" class="btn">对话统计</button>
+                            <button id="btnDesignVoices" class="btn btn-success" style="display:none;">创建自定义音色</button>
+                        </div>
+                        <div id="characterList" class="character-list"></div>
+                        <div id="charStatsPanel" class="char-stats" style="display: none;">
+                            <h3>对话统计</h3>
+                            <div id="charStatsContent"></div>
+                        </div>
+                        <div id="verificationPanel" style="display: none;margin-top:20px;padding:12px;background:#fff3e0;border-radius:8px;border:1px solid #ffcc80;">
+                            <h3 style="color:#e65100;margin:0 0 8px 0;">验证问题</h3>
+                            <div id="verificationContent"></div>
+                        </div>
+                    </div>
+                    <div class="section" id="charEmptyHint" style="display: block;">
+                        <p style="color:#888;text-align:center;padding:40px;">选择小说并完成分析后，人物信息将显示在这里</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-structure" style="display: none;">
+                    <div class="ch-select-bar" style="margin-bottom:12px;">
+                        <label>选择章节: <select id="structChapterSelect" class="select-sm" style="min-width:200px;" onchange="App.onStructChapterSelect(this.value)"><option value="">— 选择章节 —</option></select></label>
+                        <span id="structureChapterTitle" style="margin-left:10px;font-weight:bold;color:#667eea;"></span>
+                        <button id="btnRefreshStructure" class="btn">重新结构化</button>
+                    </div>
+                    <div class="section" id="structureSection" style="display: none;">
+                        <div class="structure-stats" id="structureStats"></div>
+                        <div class="structure-segments" id="structureSegments"></div>
+                    </div>
+                    <div class="section" id="structEmptyHint" style="display: block;">
+                        <p style="color:#888;text-align:center;padding:40px;">在上方选择章节查看结构化结果</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-player" style="display: none;">
+                    <div class="section" id="playerSelectSection">
+                        <h2>选择音频</h2>
+                        <div class="ch-select-bar">
+                            <label>选择章节: <select id="playerChapterSelect" class="select-sm" style="min-width:200px;" onchange="App.onPlayerChapterSelect(this.value)"><option value="">—</option></select></label>
+                        </div>
+                    </div>
+                    <div class="section" id="synthesisSection" style="display: none;">
+                        <h2>合成进度</h2>
+                        <p class="progress-text" id="synthesisStatus">未开始</p>
+                        <div class="progress-detail" id="synthesisDetail"></div>
+                    </div>
+                    <div class="section" id="readerSection" style="display: none;">
+                        <h2>阅读器</h2>
+                        <div class="reader-container">
+                            <div class="reader-text" id="readerText"></div>
+                        </div>
+                    </div>
+                    <div class="section" id="playerSection" style="display: none;">
+                        <h2>播放器</h2>
+                        <div class="player">
+                            <div class="player-info">
+                                <span id="currentChapter">第一章</span>
+                                <span class="player-chapter-count" id="chapterPosition"></span>
+                            </div>
+                            <div class="waveform-container" id="waveform"></div>
+                            <audio id="audioPlayer" controls></audio>
+                            <div class="player-controls">
+                                <button id="btnPrevChapter" class="btn">◀ 上一章</button>
+                                <button id="btnPlay" class="btn btn-primary">播放</button>
+                                <button id="btnNextChapter" class="btn">下一章 ▶</button>
+                                <button id="btnReaderMode" class="btn">📖 阅读</button>
+                            </div>
+                            <div class="player-actions">
+                                <label class="export-label">
+                                    格式:
+                                    <select id="exportFormat" class="select-sm">
+                                        <option value="wav">WAV</option>
+                                        <option value="mp3">MP3</option>
+                                    </select>
+                                </label>
+                                <button id="btnDownload" class="btn">下载本章</button>
+                                <button id="btnDownloadFull" class="btn">下载全本</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section" id="playerEmptyHint" style="display: block;">
+                        <p style="color:#888;text-align:center;padding:40px;">选择已合成的章节后，音频播放器将显示在这里</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-voices" style="display: none;">
+                    <div class="section" id="voiceSection">
+                        <h2>音色管理</h2>
+                        <div class="voice-tabs">
+                            <button class="tab-btn active" data-tab="voiceList">音色列表</button>
+                            <button class="tab-btn" data-tab="voicePreview">音色预览</button>
+                            <button class="tab-btn" data-tab="voiceCompare">音色对比</button>
+                            <button class="tab-btn" data-tab="voiceCreate">创建音色</button>
+                        </div>
+                        <div class="tab-content" id="voiceListTab">
+                            <div id="voiceGrid" class="voice-grid"></div>
+                        </div>
+                        <div class="tab-content" id="voicePreviewTab" style="display: none;">
+                            <div class="voice-controls">
+                                <select id="voiceSelect" class="select"></select>
+                                <button id="btnPreviewVoice" class="btn">预览</button>
+                            </div>
+                            <audio id="voicePreview" controls style="display: none;"></audio>
+                        </div>
+                        <div class="tab-content" id="voiceCompareTab" style="display: none;">
+                            <div class="voice-controls-compare">
+                                <div class="compare-row">
+                                    <select id="compareVoice1" class="select"></select>
+                                    <select id="compareVoice2" class="select"></select>
+                                </div>
+                                <input type="text" id="compareText" class="input" value="你好，这是一段音色对比试听。" placeholder="输入对比文本">
+                                <button id="btnCompareVoices" class="btn">开始对比</button>
+                            </div>
+                            <div id="compareResults" class="compare-results"></div>
+                        </div>
+                        <div class="tab-content" id="voiceCreateTab" style="display: none;">
+                            <div class="voice-create">
+                                <div class="create-field">
+                                    <label>音色名称:</label>
+                                    <input type="text" id="createName" class="input" placeholder="如：自定义-陈渊">
+                                </div>
+                                <div class="create-field">
+                                    <label>音色提示词:</label>
+                                    <textarea id="createPrompt" class="input" rows="3" placeholder="描述想要的音色特征，如：粗犷的壮汉声音，低沉有力"></textarea>
+                                </div>
+                                <div class="create-field">
+                                    <label>准备分配给:</label>
+                                    <select id="createTargetChar" class="select"></select>
+                                </div>
+                                <div class="create-field">
+                                    <button id="btnGenerateVoice" class="btn btn-primary">生成</button>
+                                </div>
+                                <div class="create-result" id="createResult" style="display:none;">
+                                    <audio id="createAudio" controls></audio>
+                                    <p class="create-voice-id" id="createVoiceId"></p>
+                                    <button id="btnSaveGeneratedVoice" class="btn btn-success">保存</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section" id="welcomeSection">
+                    <h2>欢迎使用</h2>
+                    <div class="welcome-content">
+                        <p>上传小说 → 分析人物 → 分配音色 → 语音合成 → 播放下载</p>
+                        <h3>功能特点：</h3>
+                        <ul>
+                            <li>自动识别人物并分配不同音色</li>
+                            <li>智能区分旁白和对话</li>
+                            <li>结构化预览与编辑</li>
+                            <li>批量章节合成</li>
+                            <li>同步阅读器模式</li>
+                            <li>音频波形可视化</li>
+                            <li>支持导出 WAV / MP3</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 音色再生对话框 -->
+    <div class="modal-overlay" id="voiceRegenModal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>重新生成自定义音色</h3>
+                <button class="modal-close" onclick="App.closeVoiceRegenModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="create-field">
+                    <label>音色名称:</label>
+                    <input type="text" id="regenName" class="input" placeholder="如：自定义-陈渊">
+                </div>
+                <div class="create-field">
+                    <label>音色提示词:</label>
+                    <textarea id="regenPrompt" class="input" rows="3"></textarea>
+                </div>
+                <div class="create-field">
+                    <label>人物:</label>
+                    <span id="regenCharName" style="font-weight:600;color:#667eea;"></span>
+                </div>
+                <div class="create-field">
+                    <button id="btnDoRegen" class="btn btn-primary">生成试听</button>
+                </div>
+                <div class="regen-compare">
+                    <div class="regen-side">
+                        <h4>原音色</h4>
+                        <audio id="regenOrigAudio" controls style="width:100%;"></audio>
+                    </div>
+                    <div class="regen-side">
+                        <h4>新音色</h4>
+                        <audio id="regenNewAudio" controls style="width:100%;"></audio>
+                        <p id="regenNewId" style="font-size:0.8em;color:#888;margin-top:4px;"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="App.closeVoiceRegenModal()">取消</button>
+                <button id="btnConfirmRegen" class="btn btn-primary" disabled>替换</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/wavesurfer.js@7"></script>
+    <script src="js/app.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/progress.js"></script>
+</body>
+</html>
