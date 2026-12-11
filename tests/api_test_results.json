@@ -1,0 +1,18 @@
+[
+  {
+    "function": "用户登录功能",
+    "method1": "正确验证码登录",
+    "result1": "[FAIL] HTTP 500: Internal Server Error",
+    "method2": "错误验证码登录",
+    "result2": "[PASS] 错误验证码正确拒绝登录",
+    "timestamp": "2026-05-28T18:37:06.561036"
+  },
+  {
+    "function": "管理员登录功能",
+    "method1": "正确密码登录",
+    "result1": "[FAIL] HTTP 404: {\"detail\":\"Not Found\"}",
+    "method2": "错误密码登录",
+    "result2": "[PASS] 错误密码返回 HTTP 404",
+    "timestamp": "2026-05-28T18:37:10.618197"
+  }
+]

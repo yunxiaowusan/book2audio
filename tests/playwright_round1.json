@@ -1,0 +1,52 @@
+[
+  {
+    "test": "Admin login page",
+    "result": "PASS",
+    "details": "Title: 小说朗读系统 - 管理后台"
+  },
+  {
+    "test": "Admin login",
+    "result": "PASS",
+    "details": "URL: http://localhost:3003/login"
+  },
+  {
+    "test": "Admin dashboard content",
+    "result": "FAIL",
+    "details": "Has error: True"
+  },
+  {
+    "test": "User login",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/login"
+  },
+  {
+    "test": "Upload novel page",
+    "result": "PASS",
+    "details": "File input: True"
+  },
+  {
+    "test": "My novels page",
+    "result": "PASS",
+    "details": "Novels list loaded"
+  },
+  {
+    "test": "Voice management page",
+    "result": "PASS",
+    "details": "Voice list loaded"
+  },
+  {
+    "test": "Profile page",
+    "result": "PASS",
+    "details": "Profile loaded"
+  },
+  {
+    "test": "Orders page",
+    "result": "PASS",
+    "details": "Orders loaded"
+  },
+  {
+    "test": "Recharge page",
+    "result": "PASS",
+    "details": "Recharge loaded"
+  }
+]

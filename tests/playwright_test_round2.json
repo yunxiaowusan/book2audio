@@ -1,0 +1,62 @@
+[
+  {
+    "test": "Home page load",
+    "result": "PASS"
+  },
+  {
+    "test": "Click login button",
+    "result": "PASS"
+  },
+  {
+    "test": "Login page buttons",
+    "result": "PASS"
+  },
+  {
+    "test": "Send verification code",
+    "result": "PASS"
+  },
+  {
+    "test": "Fill verification code",
+    "result": "PASS"
+  },
+  {
+    "test": "Login submit",
+    "result": "PASS"
+  },
+  {
+    "test": "Dashboard display",
+    "result": "PASS"
+  },
+  {
+    "test": "Upload novel button",
+    "result": "PASS"
+  },
+  {
+    "test": "My novels button",
+    "result": "PASS"
+  },
+  {
+    "test": "Voice management button",
+    "result": "PASS"
+  },
+  {
+    "test": "Recharge center button",
+    "result": "PASS"
+  },
+  {
+    "test": "Order records button",
+    "result": "PASS"
+  },
+  {
+    "test": "Profile settings button",
+    "result": "PASS"
+  },
+  {
+    "test": "VoxCPM2 status display",
+    "result": "PASS"
+  },
+  {
+    "test": "Recent novels table",
+    "result": "PASS"
+  }
+]

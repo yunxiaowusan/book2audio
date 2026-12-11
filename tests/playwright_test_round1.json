@@ -1,0 +1,77 @@
+[
+  {
+    "test": "Home page load",
+    "result": "PASS",
+    "details": "Title: 首页 - 小说朗读, Buttons: ['登录', '免费注册', '立即体验', '了解更多']"
+  },
+  {
+    "test": "Click login button",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/"
+  },
+  {
+    "test": "Login page buttons",
+    "result": "PASS",
+    "details": "Buttons: ['发送验证码', '登录']"
+  },
+  {
+    "test": "Send verification code",
+    "result": "PASS",
+    "details": "Code sent"
+  },
+  {
+    "test": "Fill verification code",
+    "result": "PASS",
+    "details": "Code filled"
+  },
+  {
+    "test": "Login submit",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/login"
+  },
+  {
+    "test": "Dashboard display",
+    "result": "PASS",
+    "details": "ID: True, Balance: True"
+  },
+  {
+    "test": "Upload novel button",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/dashboard"
+  },
+  {
+    "test": "My novels button",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/dashboard"
+  },
+  {
+    "test": "Voice management button",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/dashboard"
+  },
+  {
+    "test": "Recharge center button",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/dashboard"
+  },
+  {
+    "test": "Order records button",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/dashboard"
+  },
+  {
+    "test": "Profile settings button",
+    "result": "PASS",
+    "details": "URL: http://localhost:3002/dashboard"
+  },
+  {
+    "test": "VoxCPM2 status display",
+    "result": "PASS",
+    "details": "Shown: True"
+  },
+  {
+    "test": "Recent novels table",
+    "result": "PASS",
+    "details": "Shown: True"
+  }
+]
