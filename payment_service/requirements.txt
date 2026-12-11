@@ -1,0 +1,18 @@
+# 支付中台服务依赖
+# Python >= 3.9
+
+# Web 框架
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# HTTP 客户端
+httpx>=0.24.0
+
+# 加密库（微信 V3、支付宝签名）
+pycryptodome>=3.19.0
+
+# XML 解析（微信 V2 接口）
+xmltodict>=0.13.0
+
+# 数据验证
+pydantic>=2.0.0
